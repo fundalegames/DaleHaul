@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Dale Haul · Truck Driving Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/icon.svg">
+</head>
+<body class="haul" data-mode="menu">
+  <div id="scene" aria-hidden="true"></div>
+  <main id="menu">
+    <header>
+      <div class="brand"><img src="assets/icon.svg" alt="">Fun Dale Games</div>
+      <div class="row">
+        <button id="controls"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>Controls</button>
+        <button id="fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+      </div>
+    </header>
+    <div class="home">
+      <div class="title">
+        <div class="kicker"><i></i>Truck Driving Simulator</div>
+        <h1>Dale<br><em>Haul</em></h1>
+      </div>
+      <div class="launch">
+        <div class="picker">
+          <button id="prev" aria-label="Previous route"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div aria-live="polite"><strong id="route"></strong><small id="facts"></small></div>
+          <button id="next" aria-label="Next route"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <button class="primary" id="start"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3v18l16-9z"/></svg>Start shift</button>
+        <div id="best"></div>
+      </div>
+    </div>
+    <footer><span>A Dale Charman fan game</span><span><i></i>DA20 FDG  ·  26T Rigid</span></footer>
+  </main>
+  <section id="hud" hidden>
+    <div class="nav panel"><small id="call"></small><div><b id="target"></b><span id="distance"></span></div>
+      <div class="track"><div id="progress"></div></div><div class="stat"><span id="extra"></span><span id="points"></span></div>
+    </div>
+    <div class="panel" id="guide" hidden>
+      <small id="guideTitle"></small>
+      <div class="scale"><div></div><span id="marker"></span></div>
+      <div id="guideValue"></div>
+    </div>
+    <div id="right" class="row">
+      <button id="camera" aria-label="Cycle view"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+    </div>
+    <div id="meter" class="panel">
+      <div class="row"><strong id="speed"></strong><small>MPH</small><b id="limit"></b></div>
+      <div class="track"><div id="needle"></div></div>
+      <div id="gear"></div>
+    </div>
+    <div id="prompt" class="panel"></div>
+    <div id="keys"></div>
+  </section>
+  <dialog id="modal" aria-labelledby="heading">
+    <small id="category"></small><h2 id="heading"></h2>
+    <div id="detail"></div>
+
+    <details id="preferences">
+      <summary>Camera and graphics</summary>
+      <label>Quality <select id="quality"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option></select></label>
+      <label>Mirrors <select id="mirrors"><option value="auto">Match quality</option><option value="0">Economy</option><option value="1">Balanced</option><option value="2">Sharp</option></select></label>
+      <label>Cab field of view <input id="fov" type="range" min="50" max="96"></label>
+      <label>Look sensitivity <input id="sensitivity" type="range" min=".25" max="2.5" step=".05"></label>
+      <label>Object blur (High) <input id="blur" type="checkbox"></label>
+      <label>Camera motion <input id="motion" type="checkbox"></label>
+    </details>
+    <button id="ok" class="primary"></button>
+    <div class="row"><button id="retry">Restart shift</button><button id="home">Main menu</button></div>
+  </dialog>
+  <div id="error" hidden>Unable to start 3D graphics. Enable WebGL and reload this page.</div>
+  <noscript>Please enable JavaScript to play.</noscript>
+  <script src="assets/three.js"></script>
+  <script src="assets/scans.js"></script>
+  <script src="assets/skylight.js"></script>
+  <script src="assets/landMaps.js"></script>
+  <script src="assets/cutouts.js"></script>
+  <script src="assets/signwriting.js"></script>
+  <script src="assets/joinery.js"></script>
+  <script src="src/library.js"></script>
+  <script src="src/terrain.js"></script>
+  <script src="src/physics.js"></script>
+  <script src="src/drive.js"></script>
+  <script src="src/mesh.js"></script>
+  <script src="src/surfaces.js"></script>
+  <script src="src/paving.js"></script>
+  <script src="src/effects.js"></script>
+  <script src="src/sky.js"></script>
+  <script src="src/look.js"></script>
+  <script src="src/cab.js"></script>
+  <script src="src/vehicle.js"></script>
+  <script src="src/traffic.js"></script>
+  <script src="src/route.js"></script>
+  <script src="src/pasture.js"></script>
+  <script src="src/plants.js"></script>
+  <script src="src/boundaries.js"></script>
+  <script src="src/woodland.js"></script>
+  <script src="src/cottage.js"></script>
+  <script src="src/land.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/step.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
